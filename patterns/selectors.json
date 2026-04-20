@@ -1,0 +1,152 @@
+{
+  "version": "1.0.0",
+  "lastVerified": "2026-04-20",
+  "notes": "All patterns verified against developers.facebook.com app review portal. Meta uses React with unstable CSS classes - all patterns use text-content-based selection which is more durable than class names. When a pattern breaks, update the primary strategy here without touching source code. The 'lastVerified' date tells you how stale the patterns are.",
+  "patterns": {
+    "modalIsOpen": {
+      "description": "Verify the permission edit modal is open and ready",
+      "strategies": [
+        {
+          "id": "primary",
+          "description": "Check for textarea in DOM (appears with modal)",
+          "js": "document.querySelector('textarea') ? 'open' : 'closed'"
+        },
+        {
+          "id": "fallback-1",
+          "description": "Check for file input (also appears with modal)",
+          "js": "document.querySelector('input[type=\"file\"]') ? 'open' : 'closed'"
+        }
+      ]
+    },
+    "openModal": {
+      "description": "Open the edit modal for a specific permission. Inject variable: {{LABEL}}",
+      "strategies": [
+        {
+          "id": "primary",
+          "description": "Find 'How will this app use {{LABEL}}?' heading, walk up to find Get started/Edit button",
+          "js": "(function(label){\n  var sections = Array.from(document.querySelectorAll('*')).filter(function(el){\n    return el.childElementCount === 0 && el.textContent.trim() === 'How will this app use ' + label + '?';\n  });\n  if (!sections.length) return 'section_not_found';\n  var p = sections[0].parentElement;\n  for (var i = 0; i < 15; i++) {\n    if (!p) break;\n    var btn = Array.from(p.querySelectorAll('*')).find(function(el){\n      return el.childElementCount === 0 && (el.textContent.trim() === 'Get started' || el.textContent.trim() === 'Edit');\n    });\n    if (btn) { btn.click(); return 'clicked'; }\n    p = p.parentElement;\n  }\n  return 'button_not_found';\n})('{{LABEL}}')"
+        },
+        {
+          "id": "fallback-1",
+          "description": "Find by label text anywhere in page, click nearest interactive ancestor",
+          "js": "(function(label){\n  var all = Array.from(document.querySelectorAll('*'));\n  var heading = all.find(function(el){\n    return el.childElementCount === 0 && el.textContent.trim().includes(label);\n  });\n  if (!heading) return 'not_found';\n  var p = heading;\n  for (var i = 0; i < 20; i++) {\n    if (!p) break;\n    var btn = all.find(function(el){\n      return el.textContent.trim() === 'Get started' || el.textContent.trim() === 'Edit';\n    });\n    if (btn) { btn.click(); return 'clicked_fallback'; }\n    p = p.parentElement;\n  }\n  return 'not_found';\n})('{{LABEL}}')"
+        }
+      ]
+    },
+    "fillDescription": {
+      "description": "Fill the textarea with the permission description using React-safe native setter",
+      "strategies": [
+        {
+          "id": "primary",
+          "description": "Use HTMLTextAreaElement native setter to bypass React controlled component",
+          "js": "(function(text){\n  var ta = document.querySelector('textarea');\n  if (!ta) return 'no_textarea';\n  var setter = Object.getOwnPropertyDescriptor(window.HTMLTextAreaElement.prototype, 'value').set;\n  setter.call(ta, text);\n  ta.dispatchEvent(new Event('input', {bubbles: true}));\n  ta.dispatchEvent(new Event('change', {bubbles: true}));\n  return 'filled:' + ta.value.length;\n})('{{TEXT}}')"
+        },
+        {
+          "id": "fallback-1",
+          "description": "Focus + execCommand as fallback for older React versions",
+          "js": "(function(text){\n  var ta = document.querySelector('textarea');\n  if (!ta) return 'no_textarea';\n  ta.focus();\n  document.execCommand('selectAll', false, null);\n  document.execCommand('insertText', false, text);\n  ta.dispatchEvent(new Event('input', {bubbles: true}));\n  return 'filled_execCommand:' + ta.value.length;\n})('{{TEXT}}')"
+        }
+      ]
+    },
+    "checkCheckbox": {
+      "description": "Check the agreement checkbox in the permission modal",
+      "strategies": [
+        {
+          "id": "primary",
+          "description": "Full MouseEvent dispatch chain on checkbox - bypasses z-index overlay issues",
+          "js": "(function(){\n  var cb = document.querySelector('input[type=\"checkbox\"]');\n  if (!cb) return 'no_checkbox';\n  if (cb.checked) return 'already_checked';\n  var r = cb.getBoundingClientRect();\n  var cx = r.left + r.width/2, cy = r.top + r.height/2;\n  ['pointerdown','mousedown','pointerup','mouseup','click'].forEach(function(e){\n    cb.dispatchEvent(new MouseEvent(e, {bubbles:true, cancelable:true, view:window, clientX:cx, clientY:cy}));\n  });\n  return cb.checked ? 'checked' : 'check_failed';\n})()"
+        },
+        {
+          "id": "fallback-1",
+          "description": "Direct property set + click",
+          "js": "(function(){\n  var cb = document.querySelector('input[type=\"checkbox\"]');\n  if (!cb) return 'no_checkbox';\n  cb.checked = true;\n  cb.dispatchEvent(new Event('change', {bubbles: true}));\n  cb.click();\n  return cb.checked ? 'checked_fallback' : 'check_failed';\n})()"
+        }
+      ]
+    },
+    "save": {
+      "description": "Click the Save button in the permission modal",
+      "strategies": [
+        {
+          "id": "primary",
+          "description": "Find Save by exact text content, click nearest role=button ancestor",
+          "js": "(function(){\n  var textEl = Array.from(document.querySelectorAll('*')).find(function(el){\n    return el.childElementCount === 0 && el.textContent.trim() === 'Save';\n  });\n  if (!textEl) return 'no_save_button';\n  var p = textEl;\n  for (var i = 0; i < 8; i++) {\n    if (!p) break;\n    if (p.getAttribute('role') === 'button' || p.tagName === 'BUTTON' || p.getAttribute('tabindex') === '0') {\n      var r = p.getBoundingClientRect();\n      var cx = r.left + r.width/2, cy = r.top + r.height/2;\n      ['pointerdown','mousedown','pointerup','mouseup','click'].forEach(function(e){\n        p.dispatchEvent(new MouseEvent(e, {bubbles:true, cancelable:true, view:window, clientX:cx, clientY:cy}));\n      });\n      return 'clicked';\n    }\n    p = p.parentElement;\n  }\n  return 'ancestor_not_found';\n})()"
+        },
+        {
+          "id": "fallback-1",
+          "description": "Find any button-like element containing 'Save' text",
+          "js": "(function(){\n  var btn = Array.from(document.querySelectorAll('[role=\"button\"]')).find(function(el){\n    return el.textContent.trim() === 'Save';\n  });\n  if (!btn) return 'no_save_role_button';\n  btn.click();\n  return 'clicked_fallback';\n})()"
+        }
+      ]
+    },
+    "closeProcessingDialog": {
+      "description": "Close the 'Processing Video' dialog that appears after Save",
+      "strategies": [
+        {
+          "id": "primary",
+          "description": "TreeWalker finds 'Close' text node and clicks its parent",
+          "js": "(function(){\n  var walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, null, false);\n  var node;\n  while ((node = walker.nextNode())) {\n    if (node.textContent.trim() === 'Close') {\n      node.parentElement.click();\n      return 'closed';\n    }\n  }\n  return 'no_close_button';\n})()"
+        },
+        {
+          "id": "fallback-1",
+          "description": "Find role=button with Close text",
+          "js": "(function(){\n  var btn = Array.from(document.querySelectorAll('[role=\"button\"]')).find(function(el){\n    return el.textContent.trim() === 'Close';\n  });\n  if (!btn) return 'no_close';\n  btn.click();\n  return 'closed_fallback';\n})()"
+        },
+        {
+          "id": "fallback-2",
+          "description": "Press Escape key to close any modal",
+          "js": "document.dispatchEvent(new KeyboardEvent('keydown', {key:'Escape', bubbles:true})); 'escape_sent'"
+        }
+      ]
+    },
+    "countPending": {
+      "description": "Count how many permissions still have 'Get started' (not yet opened)",
+      "strategies": [
+        {
+          "id": "primary",
+          "description": "Count leaf nodes with exact text 'Get started'",
+          "js": "Array.from(document.querySelectorAll('*')).filter(function(el){ return el.childElementCount === 0 && el.textContent.trim() === 'Get started'; }).length"
+        }
+      ]
+    },
+    "fileInputReady": {
+      "description": "Check if file input is present and ready for injection",
+      "strategies": [
+        {
+          "id": "primary",
+          "description": "Check for visible file input in DOM",
+          "js": "document.querySelector('input[type=\"file\"]') ? 'ready' : 'not_ready'"
+        }
+      ]
+    },
+    "submitButton": {
+      "description": "Click the final 'Submit for review' button on the submissions page",
+      "strategies": [
+        {
+          "id": "primary",
+          "description": "Find by text, walk up to role=button ancestor, dispatch MouseEvent chain",
+          "js": "(function(){\n  var textEl = Array.from(document.querySelectorAll('*')).find(function(el){\n    return el.childElementCount === 0 && el.textContent.trim() === 'Submit for review';\n  });\n  if (!textEl) return 'not_found';\n  var p = textEl;\n  for (var i = 0; i < 10; i++) {\n    if (!p) break;\n    if (p.getAttribute('role') === 'button' || p.getAttribute('tabindex') === '0' || p.tagName === 'BUTTON') {\n      var r = p.getBoundingClientRect();\n      var cx = r.left + r.width/2, cy = r.top + r.height/2;\n      ['pointerdown','mousedown','pointerup','mouseup','click'].forEach(function(e){\n        p.dispatchEvent(new MouseEvent(e, {bubbles:true, cancelable:true, view:window, clientX:cx, clientY:cy}));\n      });\n      return 'clicked';\n    }\n    p = p.parentElement;\n  }\n  return 'ancestor_not_found';\n})()"
+        }
+      ]
+    },
+    "confirmSubmitCheckbox": {
+      "description": "Check the Terms checkbox in the submission confirmation dialog",
+      "strategies": [
+        {
+          "id": "primary",
+          "description": "Find and check the confirmation checkbox",
+          "js": "(function(){\n  var cb = document.querySelector('input[type=\"checkbox\"]');\n  if (!cb) return 'no_checkbox';\n  var r = cb.getBoundingClientRect();\n  var cx = r.left + r.width/2, cy = r.top + r.height/2;\n  ['pointerdown','mousedown','pointerup','mouseup','click'].forEach(function(e){\n    cb.dispatchEvent(new MouseEvent(e, {bubbles:true, cancelable:true, view:window, clientX:cx, clientY:cy}));\n  });\n  return cb.checked ? 'checked' : 'failed';\n})()"
+        }
+      ]
+    },
+    "confirmSubmitButton": {
+      "description": "Click the Submit button inside the confirmation dialog",
+      "strategies": [
+        {
+          "id": "primary",
+          "description": "Find Submit text, walk to clickable ancestor",
+          "js": "(function(){\n  var textEl = Array.from(document.querySelectorAll('*')).find(function(el){\n    return el.childElementCount === 0 && el.textContent.trim() === 'Submit';\n  });\n  if (!textEl) return 'not_found';\n  var p = textEl;\n  for (var i = 0; i < 8; i++) {\n    if (!p) break;\n    if (p.getAttribute('role') === 'button' || p.tagName === 'BUTTON' || p.getAttribute('tabindex') === '0') {\n      var r = p.getBoundingClientRect();\n      var cx = r.left + r.width/2, cy = r.top + r.height/2;\n      ['pointerdown','mousedown','pointerup','mouseup','click'].forEach(function(e){\n        p.dispatchEvent(new MouseEvent(e, {bubbles:true, cancelable:true, view:window, clientX:cx, clientY:cy}));\n      });\n      return 'clicked';\n    }\n    p = p.parentElement;\n  }\n  return 'ancestor_not_found';\n})()"
+        }
+      ]
+    }
+  }
+}

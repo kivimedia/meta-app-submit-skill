@@ -1,0 +1,146 @@
+[
+  {
+    "id": "ads_management_standard_access",
+    "uiLabel": "Ads Management Standard Access",
+    "description": "KMBoards uses Ads Management Standard Access to power its core advertising intelligence features for marketing agencies. The platform connects to clients' Facebook Ad Accounts to retrieve campaign performance data, ad creative details, spend metrics, and audience insights. This data is displayed in unified client dashboards where agency teams can monitor performance, identify optimization opportunities, and generate AI-powered recommendations. We also use this access to create and manage ad campaigns directly from the KMBoards interface, allowing agencies to launch, pause, and adjust campaigns without leaving the platform. The business_management permission enables agencies to manage their clients' business assets from a single authenticated connection. No ad data is sold or shared with third parties.",
+    "video": "ads"
+  },
+  {
+    "id": "ads_management",
+    "uiLabel": "ads_management",
+    "description": "KMBoards uses ads_management to allow marketing agencies to create, edit, and manage Facebook and Instagram ad campaigns directly within the platform. Agency users connect their clients' ad accounts, and KMBoards provides an interface to launch new campaigns, adjust budgets, modify targeting, and pause or resume ads. This eliminates the need to switch between the KMBoards dashboard and Facebook Ads Manager. All campaign modifications are performed on behalf of authenticated users who have explicitly authorized access to their ad accounts. Campaign data is used solely to power the agency's workflow and is never sold or shared with third parties.",
+    "video": "ads"
+  },
+  {
+    "id": "ads_read",
+    "uiLabel": "ads_read",
+    "description": "KMBoards uses ads_read to retrieve campaign performance metrics, spend data, impressions, clicks, conversions, and ad creative details from clients' Facebook and Instagram ad accounts. This data populates the KMBoards analytics dashboard, enabling agency teams to monitor client campaigns, generate performance reports, and receive AI-powered optimization suggestions. The platform aggregates this data to identify trends and surface actionable insights. All data is accessed on behalf of authorized users and is used exclusively to power the agency's reporting and optimization workflow.",
+    "video": "ads"
+  },
+  {
+    "id": "business_management",
+    "uiLabel": "business_management",
+    "description": "KMBoards uses business_management to enable marketing agencies to manage their clients' Facebook Business Manager assets from within the platform. This includes accessing Business Manager accounts, retrieving information about connected ad accounts, Pages, and pixels, and managing business asset permissions on behalf of authorized agency users. This permission supports the core agency workflow where a single team manages multiple client businesses. All access is performed with explicit user authorization and data is used solely to power the KMBoards agency management interface.",
+    "video": "ads"
+  },
+  {
+    "id": "leads_retrieval",
+    "uiLabel": "leads_retrieval",
+    "description": "KMBoards uses leads_retrieval to enable marketing agencies to access and download leads collected through Facebook Lead Ads for their clients. Agency users can view, export, and manage lead data from within the KMBoards dashboard without having to access Facebook Ads Manager directly. This streamlines the lead management workflow for agencies handling multiple clients. All lead data is accessed on behalf of authorized users and is processed according to applicable data protection regulations. No lead data is sold or shared with third parties.",
+    "video": null
+  },
+  {
+    "id": "pages_show_list",
+    "uiLabel": "pages_show_list",
+    "description": "KMBoards uses pages_show_list to retrieve the list of Facebook Pages that a user manages or has access to. This is used during account setup to let agency users select which client Pages to connect to KMBoards, and during ongoing use to display the Pages being managed in the platform dashboard. This permission is foundational - without it, the platform cannot determine which Pages the user has authorized for management. All Page data is used solely within the KMBoards agency workflow.",
+    "video": "ads"
+  },
+  {
+    "id": "pages_read_engagement",
+    "uiLabel": "pages_read_engagement",
+    "description": "KMBoards uses pages_read_engagement to retrieve engagement metrics from clients' Facebook Pages, including post reach, impressions, reactions, comments, shares, and follower growth. This data is displayed in the KMBoards analytics dashboard to help agency teams monitor page performance, compare content effectiveness, and generate performance reports for clients. The platform uses engagement data to surface AI-powered insights about which content types and posting times drive the best results. All data is accessed on behalf of authorized users and is never shared with third parties.",
+    "video": "ads"
+  },
+  {
+    "id": "pages_read_user_content",
+    "uiLabel": "pages_read_user_content",
+    "description": "KMBoards uses pages_read_user_content to retrieve posts, comments, and other user-generated content from clients' Facebook Pages. This enables the platform to display a unified content feed where agency teams can monitor conversations, respond to comments, and analyze engagement patterns. The content is used to power the social listening and community management features of KMBoards, helping agencies stay on top of client page activity from a single interface. All content is accessed on behalf of authorized page admins and is used solely to power the agency's social media management workflow.",
+    "video": "ads"
+  },
+  {
+    "id": "pages_manage_posts",
+    "uiLabel": "pages_manage_posts",
+    "description": "KMBoards uses pages_manage_posts to allow marketing agencies to create, schedule, publish, edit, and delete posts on their clients' Facebook Pages directly from the platform. Agencies use this to manage multi-client content calendars, schedule posts in advance, and publish AI-generated or agency-drafted content without leaving KMBoards. This eliminates the need to log into each client's Facebook account separately. All publishing actions are performed on behalf of authorized page admins, and no content is published without explicit user initiation or pre-approved scheduling.",
+    "video": "ads"
+  },
+  {
+    "id": "pages_manage_metadata",
+    "uiLabel": "pages_manage_metadata",
+    "description": "KMBoards uses pages_manage_metadata to allow agencies to update and manage the basic information on their clients' Facebook Pages, including page description, category, contact information, business hours, and other profile details. This supports the onboarding workflow where agencies set up or refresh client Pages, and ongoing management tasks where page information needs to be updated. All metadata changes are made on behalf of authorized page admins and are initiated by the agency user through the KMBoards interface.",
+    "video": "ads"
+  },
+  {
+    "id": "pages_manage_ads",
+    "uiLabel": "pages_manage_ads",
+    "description": "KMBoards uses pages_manage_ads to create and manage ads directly associated with clients' Facebook Pages. This permission enables the platform to run page promotion campaigns, boost posts, and manage Page-level advertising that is linked to the Page identity rather than just the ad account. Agency users can initiate these ad actions from the KMBoards campaign management interface. All advertising actions are performed on behalf of authorized users with appropriate Page admin permissions.",
+    "video": "ads"
+  },
+  {
+    "id": "pages_manage_engagement",
+    "uiLabel": "pages_manage_engagement",
+    "description": "KMBoards uses pages_manage_engagement to allow agencies to interact with content on their clients' Facebook Pages, including responding to comments, liking comments and posts on the page's behalf, and hiding or deleting inappropriate comments. This powers the community management features of KMBoards, where agency social media managers handle day-to-day engagement tasks across multiple client pages from a single dashboard. All engagement actions are performed on behalf of authorized page admins.",
+    "video": "ads"
+  },
+  {
+    "id": "pages_messaging",
+    "uiLabel": "pages_messaging",
+    "description": "KMBoards uses pages_messaging to enable agency teams to send and receive messages on behalf of clients' Facebook Pages through the KMBoards platform. This powers the unified inbox feature where social media managers can respond to customer inquiries, manage conversations, and send proactive messages without accessing Facebook Business Suite directly. The permission also enables automated response flows for common inquiries. All messaging is performed on behalf of authorized page admins, and message data is used solely to power the agency's customer communication workflow.",
+    "video": "ads"
+  },
+  {
+    "id": "pages_utility_messaging",
+    "uiLabel": "pages_utility_messaging",
+    "description": "KMBoards uses pages_utility_messaging to send transactional and utility messages to users who have previously interacted with clients' Facebook Pages. This includes order confirmations, appointment reminders, and other service-related communications that users expect as part of a business interaction. Agency users configure these utility message flows through the KMBoards automation interface. All messages are sent on behalf of authorized page admins and only to users who have initiated contact with the page.",
+    "video": "ads"
+  },
+  {
+    "id": "instagram_manage_comments",
+    "uiLabel": "instagram_manage_comments",
+    "description": "KMBoards uses instagram_manage_comments to enable agencies to view, respond to, hide, and delete comments on their clients' Instagram posts directly from the KMBoards platform. This powers the community management features where social media managers handle comment moderation and engagement across multiple client accounts from a unified inbox. The permission also enables filtering of spam and inappropriate comments. All comment management actions are performed on behalf of authorized Instagram account owners.",
+    "video": "ads"
+  },
+  {
+    "id": "instagram_manage_messages",
+    "uiLabel": "instagram_manage_messages",
+    "description": "KMBoards uses instagram_manage_messages to give agency teams access to their clients' Instagram Direct message inboxes through the KMBoards platform. Agencies can read, respond to, and manage DMs from a unified interface alongside messages from other connected platforms. This eliminates the need to switch between client Instagram accounts to handle customer inquiries. All messaging access is on behalf of authorized account owners, and message data is used solely to power the agency's customer communication workflow.",
+    "video": "ads"
+  },
+  {
+    "id": "instagram_manage_contents",
+    "uiLabel": "instagram_manage_contents",
+    "description": "KMBoards uses instagram_manage_contents to allow agencies to create, schedule, publish, edit, and delete posts on their clients' Instagram accounts. This includes feed posts, Reels, Stories, and carousels. Agency teams use this to manage content calendars, schedule posts in advance, and publish AI-generated or agency-drafted content from the KMBoards interface. All publishing is performed on behalf of authorized account owners, and no content is published without explicit user initiation or pre-approved scheduling.",
+    "video": "ads"
+  },
+  {
+    "id": "instagram_content_publish",
+    "uiLabel": "instagram_content_publish",
+    "description": "KMBoards uses instagram_content_publish to publish posts, Reels, Stories, and carousels to clients' Instagram accounts on behalf of authorized account owners. This permission works in conjunction with instagram_manage_contents to complete the full content creation and scheduling workflow within KMBoards. Agency users draft and schedule content through the platform, and this permission executes the actual publication at the scheduled time. All publishing actions require prior authorization from the account owner.",
+    "video": "ads"
+  },
+  {
+    "id": "instagram_branded_content_ads_brand",
+    "uiLabel": "instagram_branded_content_ads_brand",
+    "description": "KMBoards uses instagram_branded_content_ads_brand to enable agencies to manage branded content ad partnerships for their clients. This allows agency teams to review and approve branded content posts that have been tagged with the client's brand, and to run branded content as ads to extend their reach. The permission supports influencer marketing workflows where agencies manage partnerships between their clients and content creators. All branded content actions are performed on behalf of authorized brand account owners.",
+    "video": "ads"
+  },
+  {
+    "id": "instagram_branded_content_brand",
+    "uiLabel": "instagram_branded_content_brand",
+    "description": "KMBoards uses instagram_branded_content_brand to allow agencies to manage their clients' branded content partnerships on Instagram. This includes reviewing content tagged with the client's brand handle, approving or rejecting branded content partnerships, and accessing performance metrics for branded posts. The permission supports the influencer and partnership management features within KMBoards, giving agencies visibility into all content created on their clients' behalf by third-party creators.",
+    "video": "ads"
+  },
+  {
+    "id": "instagram_basic",
+    "uiLabel": "instagram_basic",
+    "description": "KMBoards uses instagram_basic to retrieve the fundamental profile information and media from clients' connected Instagram accounts. This includes the account name, biography, profile picture, follower counts, and basic post data. This foundational permission is used during account connection and setup to identify the account and display its basic metrics in the KMBoards dashboard. Without this permission, the platform cannot establish which Instagram account is being managed or display any account-level information.",
+    "video": "ads"
+  },
+  {
+    "id": "whatsapp_business_messaging",
+    "uiLabel": "whatsapp_business_messaging",
+    "description": "KMBoards uses whatsapp_business_messaging to enable marketing agencies to send and receive WhatsApp messages on behalf of their clients' WhatsApp Business accounts. The platform provides a unified messaging interface where agency teams can manage customer conversations, send template messages, respond to inbound messages, and track conversation history across multiple client accounts. This permission powers the WhatsApp customer communication module of KMBoards, which is used by agencies managing businesses with active WhatsApp customer bases. All messaging is performed on behalf of authorized WhatsApp Business account owners.",
+    "video": "ads"
+  },
+  {
+    "id": "whatsapp_business_management",
+    "uiLabel": "whatsapp_business_management",
+    "description": "KMBoards uses whatsapp_business_management to enable agencies to manage their clients' WhatsApp Business account settings, message templates, phone numbers, and business profiles through the KMBoards platform. This includes creating and submitting message templates for Meta approval, managing phone number registrations, and configuring business profile information. The permission supports the administrative workflow where agencies set up and maintain their clients' WhatsApp Business presence. All management actions are performed on behalf of authorized WhatsApp Business account owners with appropriate permissions.",
+    "video": "biz"
+  },
+  {
+    "id": "whatsapp_business_manage_events",
+    "uiLabel": "whatsapp_business_manage_events",
+    "description": "KMBoards uses whatsapp_business_manage_events to track and analyze interaction events on clients' WhatsApp Business accounts, including message delivery status, read receipts, and conversation-level metrics. This data is used to power the analytics and reporting features of KMBoards, giving agencies visibility into the performance of their clients' WhatsApp customer communication. Event data helps agencies optimize messaging strategies and demonstrate ROI to clients. All event data is accessed on behalf of authorized account owners.",
+    "video": "ads"
+  }
+]
