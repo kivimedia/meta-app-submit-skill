@@ -1,8 +1,13 @@
+---
+name: meta-app-submit
+description: Drive a Meta (Facebook/Instagram) App Review submission to completion in the developer portal. Use when the user says "/meta-app-submit", "submit the Meta app for review", "Meta app review", "fill the permission descriptions", "upload the demo videos for Meta", or is working through developers.facebook.com App Review tabs (Verification, App settings, Allowed usage, Data handling, Reviewer instructions). Needs the Orellius browser bridge running and a tab open on the review page. NOT for creating a Meta app, Business Manager setup, or ad-account work.
+---
+
 # Meta App Submit Skill
 
-Automate the full Meta App Review submission for a Facebook/Instagram app — 
+Automate the full Meta App Review submission for a Facebook/Instagram app - 
 fill all permission descriptions, inject demo videos, check agreement checkboxes, 
-and click Submit — with minimal human intervention.
+and click Submit - with minimal human intervention.
 
 ## What This Skill Does
 
@@ -21,10 +26,10 @@ Then clicks **Submit for review**.
 - **Orellius Browser Bridge** running (hub.js on port 18765)
 - **Tab open** at the Meta App Review page for the target app
 - **Demo videos** ready as local MP4 files:
-  - `ads` video: shows ads/pages/Instagram features
-  - `biz` video: shows WhatsApp Business Management (separate from ads)
+ - `ads` video: shows ads/pages/Instagram features
+ - `biz` video: shows WhatsApp Business Management (separate from ads)
 - **Node.js >= 20** for the batch automation CLI
-- **Permissions config** — edit `config/permissions.json` to match your app's actual use cases
+- **Permissions config** - edit `config/permissions.json` to match your app's actual use cases
 
 ## Critical: No Credentials in This Skill
 
@@ -56,7 +61,7 @@ Edit `meta-submit.config.json` if you need to override video paths or hub settin
 
 ### 2. Customize permission descriptions (important!)
 
-Edit `config/permissions.json` — replace all "KMBoards" references with your app name 
+Edit `config/permissions.json` - replace all "KMBoards" references with your app name 
 and update descriptions to match what your app actually does.
 **Generic descriptions get rejected. Be specific.**
 
@@ -111,7 +116,7 @@ npx tsx src/cli.ts run --tab <TAB_ID> --only whatsapp_business_management
 
 ## How Video Injection Works
 
-Meta's file upload requires a native OS picker — you can't click it programmatically.
+Meta's file upload requires a native OS picker - you can't click it programmatically.
 Instead, the skill injects the video directly into the DOM:
 
 1. `hub_inject.py` (or the TypeScript bridge in `src/bridge.ts`) connects to hub.js
@@ -138,7 +143,7 @@ Edit `VIDEO_PATHS` in the script to point to your local files.
 ## When Patterns Break (Meta Updates Their Portal)
 
 Meta's portal is a React SPA with no stable CSS classes or IDs. All DOM patterns 
-are externalized in `patterns/selectors.json` — when Meta updates the portal and 
+are externalized in `patterns/selectors.json` - when Meta updates the portal and 
 a step breaks, fix the pattern there without touching TypeScript:
 
 ```bash
@@ -154,7 +159,7 @@ npx tsx src/cli.ts run --tab <TAB_ID> --resume
 ```
 
 The `fallbackReport()` at the end of each run also tells you which primary patterns 
-fell back to secondary strategies — a leading indicator that a primary needs refreshing.
+fell back to secondary strategies - a leading indicator that a primary needs refreshing.
 
 ---
 
